@@ -1,0 +1,9 @@
+Model,Confusion matrix TP/FN/FP/TN,Missed malignancies (FN),Recall at 0.35 vs 0.50,McNemar vs LR baseline (Holm corrected),"F1 change, VIF17 minus all30"
+Baseline 1a: DummyClassifier (majority class),0/42/0/72,42,0.0 vs 0.0,not tested (floor only),0.0
+Baseline 1b: DummyClassifier (stratified),17/25/21/51,25,0.405 vs 0.405,raw p=0.0; Holm p=0.0; dF1=-0.5389,0.0
+Baseline 2: L2 Logistic Regression,40/2/1/71,2,0.952 vs 0.952,reference baseline,0.0
+Model 1: Decision Tree (CART),36/6/3/69,6,0.857 vs 0.857,raw p=0.146; Holm p=0.73; dF1=-0.075,0.0247
+Model 2: K-Nearest Neighbours,36/6/1/71,6,0.857 vs 0.857,raw p=0.2891; Holm p=1.0; dF1=-0.0525,-0.0114
+Model 3: Gaussian Naive Bayes,35/7/0/72,7,0.833 vs 0.833,raw p=0.2891; Holm p=1.0; dF1=-0.0548,-0.023
+Model 4: Support Vector Machine,39/3/0/72,3,0.952 vs 0.929,raw p=1.0; Holm p=1.0; dF1=-0.0009,0.0126
+Ensemble: Calibrated Soft-Voting,41/1/0/72,1,0.976 vs 0.976,raw p=0.5; Holm p=1.0; dF1=0.0241,0.0

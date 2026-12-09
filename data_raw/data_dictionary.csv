@@ -1,0 +1,31 @@
+feature_name,base_measurement,summary_type,summary_meaning,units,definition
+radius_mean,radius,mean,Mean of the measurement across the nuclei in the image,pixels,Mean distance from the centre of the nucleus to points on its edge
+texture_mean,texture,mean,Mean of the measurement across the nuclei in the image,grey-level SD,Standard deviation of the grey-scale pixel values
+perimeter_mean,perimeter,mean,Mean of the measurement across the nuclei in the image,pixels,Total length of the boundary around the nucleus
+area_mean,area,mean,Mean of the measurement across the nuclei in the image,square pixels,Area enclosed by the nuclear boundary
+smoothness_mean,smoothness,mean,Mean of the measurement across the nuclei in the image,ratio,Local variation in the radius lengths along the boundary
+compactness_mean,compactness,mean,Mean of the measurement across the nuclei in the image,ratio,Shape factor computed as (perimeter squared / area) minus 1.0
+concavity_mean,concavity,mean,Mean of the measurement across the nuclei in the image,ratio,Severity of the concave dents in the boundary
+concave_points_mean,concave_points,mean,Mean of the measurement across the nuclei in the image,count,Number of concave sections of the boundary
+symmetry_mean,symmetry,mean,Mean of the measurement across the nuclei in the image,ratio,Symmetry of the nucleus about its longest axis
+fractal_dimension_mean,fractal_dimension,mean,Mean of the measurement across the nuclei in the image,index,"Boundary roughness, measured as coastline approximation minus 1"
+radius_se,radius,se,Standard error of the measurement across the nuclei,pixels,Mean distance from the centre of the nucleus to points on its edge
+texture_se,texture,se,Standard error of the measurement across the nuclei,grey-level SD,Standard deviation of the grey-scale pixel values
+perimeter_se,perimeter,se,Standard error of the measurement across the nuclei,pixels,Total length of the boundary around the nucleus
+area_se,area,se,Standard error of the measurement across the nuclei,square pixels,Area enclosed by the nuclear boundary
+smoothness_se,smoothness,se,Standard error of the measurement across the nuclei,ratio,Local variation in the radius lengths along the boundary
+compactness_se,compactness,se,Standard error of the measurement across the nuclei,ratio,Shape factor computed as (perimeter squared / area) minus 1.0
+concavity_se,concavity,se,Standard error of the measurement across the nuclei,ratio,Severity of the concave dents in the boundary
+concave_points_se,concave_points,se,Standard error of the measurement across the nuclei,count,Number of concave sections of the boundary
+symmetry_se,symmetry,se,Standard error of the measurement across the nuclei,ratio,Symmetry of the nucleus about its longest axis
+fractal_dimension_se,fractal_dimension,se,Standard error of the measurement across the nuclei,index,"Boundary roughness, measured as coastline approximation minus 1"
+radius_worst,radius,worst,Mean of the three largest values in the image,pixels,Mean distance from the centre of the nucleus to points on its edge
+texture_worst,texture,worst,Mean of the three largest values in the image,grey-level SD,Standard deviation of the grey-scale pixel values
+perimeter_worst,perimeter,worst,Mean of the three largest values in the image,pixels,Total length of the boundary around the nucleus
+area_worst,area,worst,Mean of the three largest values in the image,square pixels,Area enclosed by the nuclear boundary
+smoothness_worst,smoothness,worst,Mean of the three largest values in the image,ratio,Local variation in the radius lengths along the boundary
+compactness_worst,compactness,worst,Mean of the three largest values in the image,ratio,Shape factor computed as (perimeter squared / area) minus 1.0
+concavity_worst,concavity,worst,Mean of the three largest values in the image,ratio,Severity of the concave dents in the boundary
+concave_points_worst,concave_points,worst,Mean of the three largest values in the image,count,Number of concave sections of the boundary
+symmetry_worst,symmetry,worst,Mean of the three largest values in the image,ratio,Symmetry of the nucleus about its longest axis
+fractal_dimension_worst,fractal_dimension,worst,Mean of the three largest values in the image,index,"Boundary roughness, measured as coastline approximation minus 1"

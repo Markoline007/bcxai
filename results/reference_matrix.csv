@@ -1,0 +1,33 @@
+Category,Reference,Contribution to this study,Cited in,Source type
+Focused review,"Aas, Jullum & Loland (2021)",SHAP under feature dependence,"Sections 1, 7.6",Journal article
+Focused review,Al-Nussairi et al. (2026),"WDBC benchmarking, class imbalance","Sections 1, 7.5",Journal article
+Focused review,Arravalli et al. (2025),"WDBC XAI, ensemble scepticism","Sections 1, 7.4",Journal article
+Focused review,"Bamodu, Nezam & Chung (2026)",WDBC XAI in resource-constrained settings,"Sections 1, 7.3, 7.4, 7.5, 7.6",Journal article
+Focused review,Boken (2021),When Platt scaling is appropriate,Section 7.4,Journal article
+Focused review,Bray et al. (2024),"Global breast cancer incidence, GLOBOCAN 2022",Section 1,Journal article
+Focused review,Efthimiou et al. (2024),Clinical prediction model development and calibration,"Sections 7.3, 7.5",Journal article
+Focused review,Ghasemi et al. (2024),"XAI in breast cancer, scoping review",Section 1,Journal article
+Focused review,Islam et al. (2024),Breast cancer ML with XAI,Section 1,Journal article
+Focused review,Khater et al. (2023),XAI model for breast cancer classification,Section 1,Journal article
+Focused review,"Nikita, Singh & Yadav (2025)",WDBC feature selection for SVM,"Sections 1, 7.4",Journal article
+Focused review,Niyonzima et al. (2021),Laboratory diagnostic capacity in Uganda,Section 1,Journal article
+Focused review,Salih et al. (2025),SHAP and LIME under feature collinearity,"Sections 1, 7.6",Journal article
+Focused review,Silva-Aravena et al. (2023),Hybrid ML and XAI for breast cancer,Section 1,Journal article
+Focused review,"Tiwari, Mathur & Chaurasia (2026)",Explainable breast cancer classification across modalities,Section 1,Journal article
+Focused review,Tjoa & Guan (2021),Medical XAI survey,Section 1,Journal article
+Focused review,van der Velden et al. (2022),XAI in medical image analysis,Section 1,Journal article
+Methodological,Breiman (2001),Permutation importance,Section 7.6,Journal article
+Methodological,Breiman et al. (1984),CART recursive partitioning,Section 7.4,Book
+Methodological,Cortes & Vapnik (1995),Support vector machines,Section 7.4,Journal article
+Methodological,Cover & Hart (1967),Nearest neighbour classification,Section 7.4,Journal article
+Methodological,Fawcett (2006),ROC analysis,Section 7.5,Journal article
+Methodological,"Hosmer, Lemeshow & Sturdivant (2013)",Applied logistic regression,Section 7.4,Book
+Methodological,Lundberg & Lee (2017),"SHAP, the original formulation","Sections 1, 7.6",Conference paper
+Methodological,Molnar (2022),Interpretable machine learning,"Sections 1, 7.6",Open book
+Methodological,Pedregosa et al. (2011),scikit-learn,"Sections 7.3, 7.6, 8",Journal article
+Methodological,Rudin (2019),Case for intrinsically interpretable models,"Sections 1, 7.6",Journal article
+Methodological,Russell & Norvig (2020),Foundational AI paradigms,"Sections 1, 7.4",Textbook
+Methodological,"Street, Wolberg & Mangasarian (1993)","Nuclear feature extraction, origin of WDBC","Sections 1, 7.1",Conference paper
+Methodological,"Wolberg, Street & Mangasarian (1994)",Diagnosis from image-processed nuclear features,"Sections 1, 7.1",Journal article
+Data source,Wolberg et al. (1993),"The WDBC dataset itself, UCI ID 17","Sections 1, 7.1, 9",Dataset
+Reference source,World Health Organization (2026),Global mortality figure for 2024,Section 1,Fact sheet

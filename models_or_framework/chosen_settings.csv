@@ -1,0 +1,21 @@
+feature_set,model,cv_recall_mean,cv_recall_sd,best_parameters
+all30,dummy,0.3471,0.0776,{'strategy': 'stratified'}
+all30,logreg,0.9588,0.03,"{'model__C': 1.0, 'model__class_weight': 'balanced'}"
+all30,cart,0.8941,0.0711,"{'criterion': 'gini', 'max_depth': 6, 'min_samples_leaf': 2}"
+all30,knn,0.9353,0.039,"{'model__n_neighbors': 3, 'model__weights': 'uniform'}"
+all30,gnb,0.9,0.0546,{'var_smoothing': 1e-09}
+all30,svm,0.9647,0.0288,"{'model__C': 10, 'model__class_weight': None, 'model__gamma': 'scale', 'model__kernel': 'rbf'}"
+all30,calibration_logreg,,,method=isotonic; sigmoid_brier=0.0276; isotonic_brier=0.0191
+all30,calibration_cart,,,method=isotonic; sigmoid_brier=0.0486; isotonic_brier=0.0469
+all30,calibration_svm,,,method=isotonic; sigmoid_brier=0.026; isotonic_brier=0.0205
+all30,ensemble,0.9647,0.0288,soft voting over calibrated logreg + cart + svm; weights=equal
+vif17,dummy,0.3471,0.0776,{'strategy': 'stratified'}
+vif17,logreg,0.9588,0.03,"{'model__C': 0.1, 'model__class_weight': 'balanced'}"
+vif17,cart,0.9235,0.0353,"{'criterion': 'entropy', 'max_depth': 6, 'min_samples_leaf': 2}"
+vif17,knn,0.9059,0.057,"{'model__n_neighbors': 3, 'model__weights': 'uniform'}"
+vif17,gnb,0.8941,0.0576,{'var_smoothing': 1e-09}
+vif17,svm,0.9588,0.03,"{'model__C': 10, 'model__class_weight': None, 'model__gamma': 0.1, 'model__kernel': 'rbf'}"
+vif17,calibration_logreg,,,method=isotonic; sigmoid_brier=0.0311; isotonic_brier=0.0217
+vif17,calibration_cart,,,method=isotonic; sigmoid_brier=0.0461; isotonic_brier=0.0432
+vif17,calibration_svm,,,method=isotonic; sigmoid_brier=0.0385; isotonic_brier=0.0311
+vif17,ensemble,0.9529,0.0235,soft voting over calibrated logreg + cart + svm; weights=equal

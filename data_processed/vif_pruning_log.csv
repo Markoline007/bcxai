@@ -1,0 +1,14 @@
+round,removed_feature,its_vif,features_left_after
+1,perimeter_mean,4110.57,29
+2,radius_worst,751.32,28
+3,perimeter_worst,287.48,27
+4,area_mean,143.71,26
+5,concavity_mean,70.81,25
+6,perimeter_se,35.99,24
+7,compactness_worst,34.0,23
+8,concave_points_worst,32.24,22
+9,radius_mean,22.93,21
+10,compactness_mean,19.33,20
+11,concavity_worst,17.11,19
+12,texture_worst,17.09,18
+13,area_se,16.23,17

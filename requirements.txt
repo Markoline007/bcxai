@@ -1,0 +1,21 @@
+# Packages the Streamlit prototype needs, and nothing else. This is the file a
+# hosting service such as Streamlit Community Cloud reads. To re-run the
+# pipeline or the notebooks, install requirements-full.txt instead.
+#
+# The pins match the versions the saved models in models_or_framework/ were
+# fitted with, so they load without a version warning. SHAP is not listed
+# because the prototype only reads the cached SHAP values.
+#
+# numpy and scipy carry two pins each, as in requirements-full.txt, for Python
+# 3.14 on Windows. A host running Python 3.12 or 3.13 uses the first pin.
+
+streamlit==1.52.0
+pandas==2.3.3
+scikit-learn==1.7.2
+joblib==1.5.2
+
+numpy==2.2.6; python_version < "3.14"
+numpy==2.3.2; python_version >= "3.14"
+
+scipy==1.15.3; python_version < "3.14"
+scipy==1.16.1; python_version >= "3.14"

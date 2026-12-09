@@ -1,0 +1,53 @@
+DECISION TREE RULES (CART, trained on 455 rows)
+Read each line as a yes/no question. A leaf shows the
+class counts [benign, malignant] that reached it.
+
+|--- perimeter_worst <= 112.800
+|   |--- concave_points_worst <= 0.160
+|   |   |--- area_mean <= 696.250
+|   |   |   |--- smoothness_worst <= 0.178
+|   |   |   |   |--- perimeter_worst <= 102.400
+|   |   |   |   |   |--- area_se <= 47.035
+|   |   |   |   |   |   |--- weights: [242.000, 1.000] class: 0
+|   |   |   |   |   |--- area_se >  47.035
+|   |   |   |   |   |   |--- weights: [3.000, 1.000] class: 0
+|   |   |   |   |--- perimeter_worst >  102.400
+|   |   |   |   |   |--- smoothness_worst <= 0.136
+|   |   |   |   |   |   |--- weights: [24.000, 1.000] class: 0
+|   |   |   |   |   |--- smoothness_worst >  0.136
+|   |   |   |   |   |   |--- weights: [0.000, 2.000] class: 1
+|   |   |   |--- smoothness_worst >  0.178
+|   |   |   |   |--- texture_se <= 1.279
+|   |   |   |   |   |--- weights: [2.000, 0.000] class: 0
+|   |   |   |   |--- texture_se >  1.279
+|   |   |   |   |   |--- weights: [0.000, 3.000] class: 1
+|   |   |--- area_mean >  696.250
+|   |   |   |--- texture_se <= 0.656
+|   |   |   |   |--- weights: [2.000, 0.000] class: 0
+|   |   |   |--- texture_se >  0.656
+|   |   |   |   |--- weights: [0.000, 4.000] class: 1
+|   |--- concave_points_worst >  0.160
+|   |   |--- texture_worst <= 24.785
+|   |   |   |--- weights: [2.000, 1.000] class: 0
+|   |   |--- texture_worst >  24.785
+|   |   |   |--- weights: [0.000, 9.000] class: 1
+|--- perimeter_worst >  112.800
+|   |--- texture_mean <= 14.955
+|   |   |--- texture_mean <= 12.400
+|   |   |   |--- weights: [0.000, 2.000] class: 1
+|   |   |--- texture_mean >  12.400
+|   |   |   |--- weights: [5.000, 0.000] class: 0
+|   |--- texture_mean >  14.955
+|   |   |--- area_worst <= 810.100
+|   |   |   |--- concavity_mean <= 0.116
+|   |   |   |   |--- weights: [3.000, 0.000] class: 0
+|   |   |   |--- concavity_mean >  0.116
+|   |   |   |   |--- weights: [0.000, 2.000] class: 1
+|   |   |--- area_worst >  810.100
+|   |   |   |--- concavity_worst <= 0.198
+|   |   |   |   |--- radius_worst <= 18.705
+|   |   |   |   |   |--- weights: [2.000, 0.000] class: 0
+|   |   |   |   |--- radius_worst >  18.705
+|   |   |   |   |   |--- weights: [0.000, 2.000] class: 1
+|   |   |   |--- concavity_worst >  0.198
+|   |   |   |   |--- weights: [0.000, 142.000] class: 1

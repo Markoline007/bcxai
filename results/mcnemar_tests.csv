@@ -1,0 +1,7 @@
+model,only_baseline_correct,only_this_model_correct,raw_p_value,delta_f1_vs_baseline,delta_brier_vs_baseline,holm_adjusted_p,significant_at_0.05_after_holm
+Baseline 1b: DummyClassifier (stratified),45,2,0.0,-0.5389,0.3813,0.0,True
+Model 1: Decision Tree (CART),9,3,0.146,-0.075,0.051,0.73,False
+Model 2: K-Nearest Neighbours,6,2,0.2891,-0.0525,0.0178,1.0,False
+Model 3: Gaussian Naive Bayes,6,2,0.2891,-0.0548,0.0368,1.0,False
+Ensemble: Calibrated Soft-Voting,0,2,0.5,0.0241,-0.0033,1.0,False
+Model 4: Support Vector Machine,2,2,1.0,-0.0009,0.0016,1.0,False

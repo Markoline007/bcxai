@@ -1,0 +1,39 @@
+# Version-pinned stack for the S26.CAI 7100 end-of-semester project.
+#
+# Install with:  pip install -r requirements-full.txt
+#
+# This is the full stack for re-running steps 1 to 5 and the notebooks.
+# The hosted prototype installs the lighter requirements.txt instead.
+#
+# Three packages carry two pins each. The lower pin is the version the results
+# in /results were produced with. The higher pin is the first version that
+# publishes a Windows wheel for Python 3.14, which pip needs because there is
+# no C compiler on a standard Windows machine to build from source.
+# scikit-learn is identical on both, so the models saved in
+# /models_or_framework load on either interpreter without refitting.
+#
+# SHAP is needed only by src/step5_explain.py. The Streamlit prototype reads the
+# cached values in models_or_framework/shap_cache_ensemble.joblib and does not
+# import shap at all.
+#
+# Streamlit is pinned to 1.52.0 for every interpreter. That release starts on
+# Python 3.14 and supports the width="stretch" argument that src/app.py uses.
+
+pandas==2.3.3
+scikit-learn==1.7.2
+statsmodels==0.15.0
+matplotlib==3.10.9
+seaborn==0.13.2
+joblib==1.5.2
+streamlit==1.52.0
+jupyter==1.1.1
+
+numpy==2.2.6; python_version < "3.14"
+numpy==2.3.2; python_version >= "3.14"
+
+scipy==1.15.3; python_version < "3.14"
+scipy==1.16.1; python_version >= "3.14"
+
+shap==0.49.1; python_version < "3.14"
+# SHAP 0.53.0 has no numba or llvmlite dependency, so it installs on Python 3.14.
+shap==0.53.0; python_version >= "3.14"

@@ -1,0 +1,27 @@
+RAW DATA MANIFEST AND PROVENANCE RECORD
+Project: S26.CAI 7100 end-of-semester project, UTAMU
+
+Dataset title    : Breast Cancer Wisconsin (Diagnostic)
+UCI dataset ID   : 17
+DOI              : 10.24432/C5DW2B
+UCI page         : https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic
+Creators         : W. H. Wolberg, W. N. Street, O. L. Mangasarian
+Donated to UCI   : November 1995
+Licence          : CC BY 4.0
+
+Source used in this run : scikit-learn bundled copy of the same dataset (sklearn.datasets.load_breast_cancer)
+Saved raw file          : data_raw/wdbc_raw.csv
+SHA-256 of saved file   : 0214ebb4f7f72695afcdb86e8add75a285fa1f58ba7534feb0a7923e991b4081
+
+Rows                : 569
+Columns             : 32 (1 id, 1 diagnosis, 30 numeric features)
+Missing values      : 0
+Benign (B)          : 357 (62.74%)
+Malignant (M)       : 212 (37.26%)
+
+Privacy: the file is a fully de-identified public benchmark. It holds no
+patient names, dates or any other protected health information.
+
+Note: if this run used the scikit-learn copy, re-run the script on a
+machine that can reach archive.ics.uci.edu to record the checksum of
+the original UCI file.

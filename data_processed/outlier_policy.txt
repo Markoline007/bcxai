@@ -1,0 +1,31 @@
+OUTLIER AND SKEW POLICY
+
+Decision: keep all 569 records and apply no trimming, winsorising or
+log transform to the raw feature values.
+
+Reasons:
+1. The far-out values are concentrated in the size features (radius,
+   perimeter, area) and in the standard-error columns. In this dataset a
+   large nucleus is the clinical signal itself, not a recording fault, so
+   removing those rows would remove malignant cases on purpose.
+2. The data dictionary and the manifest show no impossible values: every
+   measurement is positive and inside the range the original authors
+   reported. There is therefore no evidence of measurement error to fix.
+3. Three of the seven estimators do not care about monotone skew at all.
+   Decision trees split on order, and the other scale-sensitive models
+   receive z-scored inputs fitted inside each cross-validation fold.
+4. Dropping rows from a 569-row dataset would widen every confidence
+   interval on a test set that already holds only 43 malignant cases.
+
+What is done instead:
+- The skew and far-out counts are reported in outlier_report.csv so the
+  decision can be checked rather than assumed.
+- Skew is handled through standardisation inside the model pipelines.
+- The effect of the geometric coupling between radius, perimeter and area
+  is tested directly in the VIF-pruned arm rather than by deleting rows.
+
+Numbers behind the decision:
+- Features with skewness above 1.0: 23 of 30
+- Highest skewness: area_se at 5.479
+- Largest share of far-out values in any feature: 11.65%
+- Impossible or negative values found: 0

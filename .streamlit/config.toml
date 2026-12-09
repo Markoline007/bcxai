@@ -1,0 +1,6 @@
+[server]
+# Upload limit in megabytes for the "Try your own data" tab.
+maxUploadSize = 10
+
+[browser]
+gatherUsageStats = false

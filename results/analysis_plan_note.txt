@@ -1,0 +1,20 @@
+PRIMARY AND SECONDARY ANALYSES
+
+Primary comparison (fixed before the test half was opened):
+  malignant recall, 30-feature set, threshold 0.50,
+  each model against the L2 logistic-regression baseline.
+
+Secondary and sensitivity analyses, all pre-specified:
+  - accuracy, precision, F1, MCC, ROC-AUC and Brier score on the same split
+  - recall at the screening threshold 0.35
+  - the VIF-pruned 17-feature arm
+  - McNemar's exact test over six model-versus-baseline comparisons,
+    with Holm's correction applied across those six p-values
+
+The test half (n = 114) was read once, after every setting in step 3 was
+frozen. The secondary analyses reuse those same saved predictions and are
+reported as supporting evidence, not as separate headline findings.
+
+Test-half composition: 72 benign and 42 malignant.
+One malignant case is worth 2.38 percentage points of recall.
+Majority-class accuracy floor: 63.16 per cent.
