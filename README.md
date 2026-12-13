@@ -101,8 +101,8 @@ the checksum of the original UCI file.
 | `data_raw/` | The unmodified 569-record file, its SHA-256 checksum, the provenance manifest and the 30-feature data dictionary |
 | `data_processed/` | The train and test halves, the split screen, the outlier report and written policy, the correlation matrix and the VIF audit |
 | `notebooks/` | Three numbered notebooks that run the pipeline and narrate the output |
-| `src/` | The five numbered pipeline scripts, the leakage-diagram script and the Streamlit application (`app.py`, with `your_data.py` and `your_data_tab.py` behind its fourth tab) |
-| `tests/` | `test_your_data.py`: 35 checks of the upload tab, including that it reproduces Table 4's point estimates for the five single models on the WDBC file |
+| `src/` | The five numbered pipeline scripts, the leakage-diagram script and the Streamlit application (`app.py`, with `your_data.py` and `your_data_tab.py` behind its fourth tab, Try any dataset) |
+| `tests/` | `test_your_data.py`: 65 checks of the fourth tab, including that it reproduces Table 4's point estimates for the five single models on the WDBC file and that it runs on other datasets (wine, diabetes and a mixed numeric and category file) |
 | `models_or_framework/` | Every fitted pipeline, the chosen settings table and the cached SHAP values for the prototype |
 | `results/` | Table 4, Table 5, the saved test predictions, the significance tests, the SHAP consensus and the written analysis plan |
 | `figures/` | Fourteen figures at 300 dots per inch |
@@ -119,25 +119,51 @@ One application, four tabs, started with `streamlit run src/app.py`.
 | Predict and explain | Pick a held-out record or move the sliders, choose a model and a threshold, and see the probability and why the model said it |
 | Model results | Table 4, Table 5 and the SHAP rank agreement |
 | About this project | Data provenance and the limits of the work |
-| Try your own data | Upload a CSV file with one yes/no outcome column and run the same workflow on it |
+| Try any dataset | Use the WDBC file (the default) or upload any CSV with one yes/no outcome column, choose the outcome and the feature columns, and run the same workflow and explanations on it |
 
-The fourth tab applies steps 2 to 4 to any file that fits: automatic checks, one stratified
-80/20 split, tuning on the training half only, a single scoring pass on the test half, a
-bootstrap interval around recall, and a permutation-importance explanation. The
-calculations are in `src/your_data.py` and the page layout is in `src/your_data_tab.py`.
+The fourth tab applies steps 2 to 5 to any tabular file that fits. It opens on the WDBC
+file, so the breast cancer study stays the default demonstration, and a visitor can switch
+to an uploaded CSV. The visitor then:
+
+1. chooses the outcome column (the app suggests one, such as `diagnosis`, `target` or
+   `class`) and the value to catch;
+2. chooses the feature columns (all columns except the outcome and identifiers by default);
+3. reads the automatic checks: what was dropped and why, numbers stored as text read back as
+   numbers, short text columns marked as categories, and empty cells counted;
+4. picks the models, which are tuned on the training half of one stratified 80/20 split and
+   scored once on the test half, with a bootstrap interval around recall;
+5. reads the explanations: permutation importance for every model, the decision tree's
+   rules, the logistic regression's standardised weights and odds ratios, and a one-record
+   explanation that shows which values pushed a chosen test record towards or away from the
+   positive class.
+
+Filling empty cells (training median for numbers, a "(missing)" category for text),
+one-hot encoding categories and scaling all sit inside each model's pipeline, so they are
+learned from the training folds only, as in the main study. The one-record explanation
+swaps one column at a time for values from 50 training records and averages the change in
+probability; it needs no extra package, so the hosted app's requirements are unchanged.
+
+The calculations are in `src/your_data.py` and the page layout is in
+`src/your_data_tab.py`.
 
 On the WDBC file the tab reproduces the point estimates in Table 4 (recall, precision, F1,
 MCC, accuracy, ROC-AUC and Brier score, to rounding) for logistic regression, the decision
 tree, K-nearest neighbours, Gaussian naive Bayes and the support vector machine.
-`python tests/test_your_data.py` checks that, and checks how the tab handles messy files
-(identifier columns, text columns, empty cells, three-class outcomes, files that are too
-small or too large). The bootstrap intervals can differ from Table 4 in the third decimal
-because the tab resamples the positive records only, while step 4 resamples the whole test
-half.
+`python tests/test_your_data.py` checks that, checks how the tab handles messy files
+(identifier columns, free-text and category columns, empty cells, numbers stored as text,
+outcomes with three or more values, files that are too small or too large), and runs the
+models on scikit-learn's wine data (one cultivar against the rest) and diabetes data
+(above-median progression) and on a mixed numeric and category file. The bootstrap
+intervals can differ from Table 4 in the third decimal because the tab resamples the
+positive records only, while step 4 resamples the whole test half.
 
-The tab accepts binary outcomes with numeric feature columns, at most 5,000 rows and 100
-features (1,500 rows for the support vector machine). It is a teaching demonstration, not a
-validated tool, and it asks visitors not to upload patient data.
+The tab accepts yes/no outcomes with numeric or category feature columns: at most 5,000
+rows, 100 feature columns, 200 columns after one-hot encoding and 20 values per category
+column (1,500 rows for the support vector machine). An outcome with three or more values is
+refused with a message that says how to make it yes/no. On small files the support vector
+machine's Platt-scaled probabilities can come out reversed; the tab checks for this and
+warns instead of hiding it. It is a teaching demonstration, not a validated tool, and it
+asks visitors not to upload patient data.
 
 **Hosting.** The application can be hosted on Streamlit Community Cloud straight from this
 repository: entry point `src/app.py`, Python 3.12, packages from `requirements.txt` (the

@@ -100,7 +100,7 @@ st.caption("Wisconsin Diagnostic Breast Cancer benchmark, 569 records, "
 
 tab_predict, tab_results, tab_about, tab_your_data = st.tabs(
     ["Predict and explain", "Model results", "About this project",
-     "Try your own data"])
+     "Try any dataset"])
 
 # =====================================================================
 # Tab 1: predict and explain
@@ -346,7 +346,7 @@ with tab_about:
     )
 
 # =====================================================================
-# Tab 4: try your own data
+# Tab 4: try any dataset
 # =====================================================================
 with tab_your_data:
     your_data_tab.show(os.path.join(ROOT, "data_raw", "wdbc_raw.csv"))
