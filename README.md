@@ -9,6 +9,9 @@ interpretability on the Wisconsin Diagnostic Breast Cancer (WDBC) benchmark.
 **Institution:** School of Computing and Engineering, Universal Technology and
 Management University (UTAMU)
 
+**Live prototype:** https://breast-cancer-xai.streamlit.app/
+**Repository:** https://github.com/Markoline007/bcxai
+
 ---
 
 ## Academic boundary
@@ -106,7 +109,8 @@ the checksum of the original UCI file.
 | `models_or_framework/` | Every fitted pipeline, the chosen settings table and the cached SHAP values for the prototype |
 | `results/` | Table 4, Table 5, the saved test predictions, the significance tests, the SHAP consensus and the written analysis plan |
 | `figures/` | Fourteen figures at 300 dots per inch |
-| `manuscript/` | The journal-style manuscript |
+| `manuscript/` | The journal-style manuscript, the project report and the viva slides |
+| `docs/screenshots/` | Screenshots of the four tabs of the prototype |
 
 ---
 
@@ -139,10 +143,50 @@ The tab accepts binary outcomes with numeric feature columns, at most 5,000 rows
 features (1,500 rows for the support vector machine). It is a teaching demonstration, not a
 validated tool, and it asks visitors not to upload patient data.
 
-**Hosting.** The application can be hosted on Streamlit Community Cloud straight from this
-repository: entry point `src/app.py`, Python 3.12, packages from `requirements.txt` (the
-prototype only; `requirements-full.txt` adds what steps 1 to 5 and the notebooks need) and
-the 10 MB upload limit from `.streamlit/config.toml`.
+**Hosting.** The application runs on Streamlit Community Cloud at
+https://breast-cancer-xai.streamlit.app/, deployed straight from this repository: entry point
+`src/app.py`, Python 3.12, packages from `requirements.txt` (the prototype only;
+`requirements-full.txt` adds what steps 1 to 5 and the notebooks need) and the 10 MB upload
+limit from `.streamlit/config.toml`. Every push to `main` updates the live app. A free app
+sleeps after 12 hours without visitors; anyone who opens it can wake it with one click.
+
+### User guide: using the live app
+
+Open https://breast-cancer-xai.streamlit.app/ in any browser. Nothing needs to be installed.
+The red banner at the top of every page is a reminder that this is an academic prototype and
+not a clinical tool.
+
+**Predict and explain** (`docs/screenshots/01_predict_and_explain.png`)
+
+1. Under "Choose a record", keep "A real held-out test record" and pick a row. Rows are labelled
+   with their recorded diagnosis and whether the ensemble got them right. Row 16 is the one
+   malignant record the ensemble missed. Alternatively, choose "Move the sliders myself" to
+   build a record from the six most influential measurements.
+2. Choose a model and a decision threshold. Lowering the threshold catches more malignant
+   records and raises more false alarms.
+3. Read the probability, the prediction and the recorded diagnosis. Under "Why the model said
+   that", the decision tree shows its exact decision path, logistic regression shows its
+   odds ratios, and the ensemble shows the SHAP contributions for test rows.
+
+**Model results** (`docs/screenshots/02_model_results.png`) shows Table 4, Table 5 and how far
+the six models agree about feature importance.
+
+**About this project** gives the data provenance and the limits of the study.
+
+**Try your own data** (`docs/screenshots/03_try_your_own_data_upload.png` and
+`04_try_your_own_data_results.png`)
+
+1. Upload a CSV file with one yes/no outcome column, or tick "Use the project's own WDBC file
+   as an example". Public or invented data only: do not upload patient data.
+2. Choose the outcome column and the value you most want to catch.
+3. Read the automatic checks: identifier, text and mostly-empty columns are dropped with a note.
+4. Choose one or more models and press **Run the models**.
+5. Read the results table on the held-out test half, move the threshold slider, and open one
+   model to see its confusion matrix, chosen settings and the columns it relied on. The table
+   can be downloaded as a CSV file.
+
+With the WDBC example, logistic regression should show recall 0.952 with 2 missed positives,
+the same as Table 4.
 
 ---
 
@@ -212,7 +256,7 @@ should therefore be reported together with the model that produced it.
 | 2. Implement and tune two baselines, four classifiers and a calibrated ensemble | `models_or_framework/chosen_settings.csv` and 14 saved `.joblib` pipelines | — | D, E |
 | 3. Evaluate on withheld test data with intervals, threshold sweeps and paired tests | `results/table4_primary_results.csv`, `table5_error_robustness.csv`, `mcnemar_tests.csv`, `test_predictions.csv`, `analysis_plan_note.txt` | `fig_roc_curves`, `fig_calibration_curves`, `fig_confusion_matrix` | F |
 | 4. Compare intrinsic explanations against permutation importance and SHAP consensus | `results/cart_decision_rules.txt`, `logreg_odds_ratios.csv`, `permutation_importance.csv`, `shap_mean_abs.csv`, `shap_consensus_ranks.csv`, `shap_rank_agreement.csv` | `fig_cart_tree`, `fig_shap_beeswarm_logreg`, `fig_shap_consensus`, `fig_shap_rank_agreement`, three waterfall plots | F |
-| 5. Build and verify the Streamlit prototype with a permanent non-clinical disclaimer | `src/app.py`, `src/your_data.py`, `src/your_data_tab.py`, `tests/test_your_data.py`, `models_or_framework/shap_cache_ensemble.joblib` | prototype screenshots | G |
+| 5. Build and verify the Streamlit prototype with a permanent non-clinical disclaimer | `src/app.py`, `src/your_data.py`, `src/your_data_tab.py`, `tests/test_your_data.py`, `models_or_framework/shap_cache_ensemble.joblib` | `docs/screenshots/` | G |
 
 ---
 
